@@ -1,0 +1,5 @@
+{
+  "name": "Project Samarth: Intelligent Q&A",
+  "description": "An intelligent Q&A system for India's agricultural and climate data from data.gov.in, powered by Gemini. Ask complex questions and get data-backed answers with verifiable sources.",
+  "requestFramePermissions": []
+}

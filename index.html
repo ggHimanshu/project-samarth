@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Samarth: Intelligent Q&A</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Honor the theme preference saved in localStorage, or use system preference
+    // This runs before the page is rendered to prevent a flash of the wrong theme
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    tailwind.config = {
+      darkMode: 'class', // Enable class-based dark mode
+      theme: {
+        extend: {
+          colors: {
+            'brand-primary': '#0d47a1',
+            'brand-secondary': '#1976d2',
+            'brand-light': '#bbdefb',
+            'brand-accent': '#ffc107',
+            'ai-bg': '#f1f5f9',
+            'user-bg': '#bbdefb',
+          },
+          keyframes: {
+            wave: {
+              '0%, 100%': { transform: 'scaleY(0.4)', opacity: 0.7 },
+              '50%': { transform: 'scaleY(1)', opacity: 1 },
+            },
+          },
+          animation: {
+            wave: 'wave 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite',
+          },
+        }
+      }
+    }
+  </script>
+<style>
+    /* Custom styles for markdown tables */
+    .prose table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.25em;
+        margin-bottom: 1.25em;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        border: 1px solid #e5e7eb; /* gray-200 */
+        border-radius: 0.5rem;
+        overflow: hidden; /* To respect border-radius on children */
+    }
+    .prose th, .prose td {
+        border-bottom: 1px solid #e5e7eb; /* gray-200 */
+        padding: 0.75rem 1rem;
+        text-align: left;
+        vertical-align: top;
+    }
+    .prose th {
+        background-color: #f1f5f9; /* ai-bg */
+        font-weight: 600;
+        color: #1f2937; /* gray-800 */
+        border-bottom-width: 2px;
+    }
+    .prose td {
+        color: #374151; /* gray-700 */
+    }
+    .prose tr:last-child td {
+      border-bottom: none;
+    }
+    .prose tr:nth-child(even) {
+        background-color: #f9fafb; /* gray-50 */
+    }
+    .prose tr:hover {
+        background-color: #f3f4f6; /* gray-100 */
+    }
+
+    .dark .prose table {
+        border-color: #4b5563; /* gray-600 */
+    }
+    .dark .prose th, .dark .prose td {
+        border-color: #4b5563; /* gray-600 */
+    }
+    .dark .prose th {
+        background-color: #1f2937; /* gray-800 */
+        color: #d1d5db; /* gray-300 */
+    }
+    .dark .prose td {
+        color: #d1d5db; /* gray-300 */
+    }
+    .dark .prose tr:nth-child(even) {
+        background-color: #374151; /* gray-700 */
+    }
+    .dark .prose tr:hover {
+        background-color: #4b5563; /* gray-600 */
+    }
+    /* Styles for the collapsible sources animation */
+    .sources-collapsible {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease-in-out;
+    }
+    .sources-collapsible.open {
+        grid-template-rows: 1fr;
+    }
+    .sources-collapsible > div {
+        overflow: hidden;
+    }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
